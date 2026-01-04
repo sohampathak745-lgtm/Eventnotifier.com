@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Coordinator Application | EventNotifier</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      background: #f5f7fb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+    }
+    .auth-box {
+      background: #fff;
+      padding: 15px;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 14px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+    }
+    h2 { text-align: center; margin-bottom: 5px; justify-content: center; width: 90%; }
+    
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    button {
+      background: #4f46e5;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="auth-box">
+  <h2>Coordinator  form </h2>
+
+  <form id="coordinatorApplyForm">
+    <input id="fullName" placeholder="Full Name" required>
+    <input id="email" type="email" placeholder="Personal Email" required>
+    <input id="collegeEmail" type="email" placeholder="Official College Email" required>
+    <input id="password" type="password" placeholder="Password" required>
+    <input id="mobile" placeholder="Mobile Number" required>
+
+    <input id="city" placeholder="City" required>
+    <input id="college" placeholder="College Name" required>
+    <input id="collegeCode" placeholder="College Code" required>
+    <input id="role" placeholder="Role (Coordinator / Faculty)" required>
+
+    <button type="submit">Apply</button>
+  </form>
+</div>
+
+<script src="coordinator-apply.js"></script>
+</body>
+</html>

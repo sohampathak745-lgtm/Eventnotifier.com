@@ -1,0 +1,7 @@
+# Query: alert("Access denied. Coordinator only.");
+# ContextLines: 1
+
+1 result - 1 file
+
+frontend/auth.js:
+  72    

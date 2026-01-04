@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>User Profile | EventNotifier</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="profile.css">
+</head>
+
+<body>
+
+<header class="navbar">
+  <div class="nav-left">
+    <div class="logo">
+      <span class="logo-text">EventNotifier</span>
+    </div>
+  </div>
+
+  <nav class="nav-right">
+    <a href="index.html">Home</a>
+    <a href="events.html">Events</a>
+    <a href="gallery.html">Gallery</a>
+
+    <div class="menu-dropdown">
+      <button class="menu-btn" id="menuBtn">Menu ▾</button>
+      <ul class="dropdown-menu" id="dropdownMenu">
+    <li><a href="profile.html">Profile</a></li>
+    <li><a href="settings.html">Settings</a></li>
+    <li><a href="coordinator.html">Coordinator</a></li>
+    <li class="divider"></li>
+    <li><a href="blogs.html">Blogs</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="about.html">About Us</a></li>
+ 
+</li>
+        <li><button id="logoutBtn" class="logout-btn">Logout</button></li>
+      </ul>
+    </div>
+
+    <button id="themeToggle" class="theme-toggle">🌙</button>
+  </nav>
+</header>
+
+<main class="page-container">
+
+  <!-- LOGIN REQUIRED -->
+  <section id="login-required" class="card hidden">
+    <h2>Login Required</h2>
+    <a href="login.html" class="btn-primary">Login</a>
+  </section>
+
+  <!-- PROFILE -->
+  <section id="profile-section" class="card hidden">
+    <h2>User Profile</h2>
+
+    <div class="profile-grid">
+      <div class="avatar-box">
+        <img id="profile-avatar" src="https://via.placeholder.com/140">
+        <input type="file" id="avatarInput" accept="image/*" hidden>
+        <button id="changeAvatarBtn" class="btn-secondary">Change Avatar</button>
+      </div>
+
+      <div>
+        <p><strong>Username:</strong> <span id="profile-username"></span></p>
+        <p><strong>Email:</strong> <span id="profile-email"></span></p>
+        <p><strong>Bio:</strong> <span id="profile-bio"></span></p>
+        <p><strong>Role:</strong> <span id="profile-role"></span></p>
+        <button id="editProfileBtn" class="btn-primary">Edit Profile</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- COORDINATOR APPLICATION -->
+  <section id="coordinator-apply" class="card hidden">
+    <h3>Apply as Coordinator</h3>
+
+    <form id="coordinatorForm">
+      <select id="college" required>
+        <option value="">Select College</option>
+        <option>Fergusson College</option>
+        <option>College of Engineering Pune</option>
+        <option>COEP Technological University</option>
+        <option>Pune Institute of Computer Technology</option>
+        <option>Vishwakarma Institute of Technology</option>
+        <option>Cummins College of Engineering</option>
+      </select>
+
+      <input id="department" placeholder="Department" required>
+      <input id="position" placeholder="Position (e.g. Event Head)" required>
+
+      <button type="submit" class="btn-primary">Submit Application</button>
+    </form>
+  </section>
+
+  <!-- COORDINATOR LINKS -->
+  <section id="coordinator-links" class="card hidden">
+    <h3>Coordinator Panel</h3>
+    <a href="coordinator.html" class="btn-primary">Open Dashboard</a>
+  </section>
+
+</main>
+
+<script src="profile.js"></script>
+<script>
+  const btn = document.getElementById("themeToggle");
+
+  const savedTheme = localStorage.getItem("theme") || "light";
+  document.documentElement.setAttribute("data-theme", savedTheme);
+
+  btn.addEventListener("click", () => {
+    const current = document.documentElement.getAttribute("data-theme");
+    const next = current === "dark" ? "light" : "dark";
+
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem("theme", next);
+  });
+  
+</script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Coordinator | EventNotifier</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .hidden { display: none; }
+
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .action-links {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-top: 15px;
+    }
+
+    .action-links a {
+      padding: 12px 18px;
+      border-radius: 10px;
+      background: #4f46e5;
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    .action-links a:hover {
+      background: #4338ca;
+    }
+  </style>
+</head>
+
+<body>
+ <header>
+        
+           <svg
+  width="44"
+  height="44"
+  viewBox="0 0 100 100"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <!-- Card -->
+  <rect x="8" y="14" width="84" height="70" rx="16" fill="url(#bg)" />
+
+  <!-- Top bar -->
+  <rect x="8" y="14" width="84" height="16" rx="16" fill="#2f3a4f" />
+
+  <!-- Rings -->
+  <rect x="26" y="6" width="10" height="18" rx="5" fill="#36d1dc"/>
+  <rect x="64" y="6" width="10" height="18" rx="5" fill="#36d1dc"/>
+
+  <!-- Bell -->
+  <path
+    d="M50 36
+       C42 36 38 42 38 48
+       V60
+       L34 64
+       V68
+       H66
+       V64
+       L62 60
+       V48
+       C62 42 58 36 50 36Z"
+    fill="#ffffff"
+  />
+
+  <!-- Bell dot -->
+  <circle cx="50" cy="72" r="4" fill="#ffffff"/>
+
+  <!-- Notification dot -->
+  <circle cx="70" cy="28" r="5" fill="#ff4d6d"/>
+
+  <!-- Gradient -->
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5b86e5"/>
+      <stop offset="100%" stop-color="#36d1dc"/>
+    </linearGradient>
+  </defs>
+</svg><div class="logo">
+  <div class="logo-icon">
+    <!-- PASTE SVG HERE -->
+  </div>
+  <span class="logo-text">EventNotifier</span>
+</div>
+           
+        </div>
+      <nav>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="notifications.html">Notifications</a></li>
+
+    <li class="menu-dropdown">
+  <button class="menu-btn" id="menuBtn">
+    Menu ▾
+  </button>
+
+  <ul class="dropdown-menu" id="dropdownMenu">
+    <li><a href="profile.html">Profile</a></li>
+    <li><a href="settings.html">Settings</a></li>
+    <li><a href="coordinator.html">Coordinator</a></li>
+    <li class="divider"></li>
+    <li><a href="blogs.html">Blogs</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="about.html">About Us</a></li>
+  </ul>
+</li>
+
+    <!-- 🌙 THEME TOGGLE (THIN) -->
+    <li class="theme-li">
+      <button id="themeToggle" class="theme-toggle">🌙</button>
+    </li>
+  </ul>
+</nav>
+        
+    </header>
+<section class="container">
+
+  <h2>Coordinator Panel</h2>
+
+  <!-- ============ LOGIN REQUIRED ============ -->
+  <section id="login-required" class="card hidden">
+    <h3>Login Required</h3>
+    <p>Please login to access coordinator tools.</p>
+    <a href="login.html" class="btn-primary">Go to Login</a>
+  </section>
+
+  <!-- ============ APPLY REDIRECT ============ -->
+  <section id="apply-redirect" class="card hidden">
+    <h3>Become a Coordinator</h3>
+    <p>You must apply as a coordinator to continue.</p>
+    <a href="form.html" class="btn-primary">Apply as Coordinator</a>
+  </section>
+
+  <!-- ============ COORDINATOR PROFILE ============ -->
+  <section id="coordinator-profile" class="card hidden">
+    <h3>Your Coordinator Profile</h3>
+
+    <p><strong>Name:</strong> <span id="p-name"></span></p>
+    <p><strong>Email:</strong> <span id="p-email"></span></p>
+    <p><strong>College:</strong> <span id="p-college"></span></p>
+    <p><strong>Department:</strong> <span id="p-dept"></span></p>
+    <p><strong>Position:</strong> <span id="p-position"></span></p>
+  </section>
+
+  <!-- ============ DASHBOARD LINKS ============ -->
+  <section id="dashboard" class="card hidden">
+    <h3>Coordinator Dashboard</h3>
+
+    <p>
+      From here you can manage events, blogs and gallery.
+      You will be redirected to the respective pages to upload content.
+    </p>
+
+    <!-- ADD EVENT -->
+<section id="add-event">
+  <h2>Add New Event</h2>
+  <form id="event-form">
+    <input type="text" id="event-name" placeholder="Event Name" required>
+    <input type="date" id="event-date" required>
+    <textarea id="event-description" placeholder="Event Description"></textarea>
+    <input type="file" id="event-image" accept="image/*">
+    <button type="submit">Add Event</button>
+  </form>
+</section>
+
+<!-- ADD BLOG -->
+<section id="add-post">
+  <h2>Add Blog Post</h2>
+  <form id="post-form">
+    <input type="text" id="post-title" placeholder="Title" required>
+    <input type="text" id="post-author" placeholder="Author" required>
+    <textarea id="post-content" placeholder="Content" required></textarea>
+    <button type="submit">Add Post</button>
+  </form>
+</section>
+
+<!-- ===== GALLERY UPLOAD (COORDINATOR ONLY) ===== -->
+<section class="card">
+  <h3>Upload Gallery Image</h3>
+
+  <input type="text" id="galleryTitle" placeholder="Image Title" style="margin-bottom: 10px; width: 100%; padding: 8px; border-radius: 4px; border: 1px solid #ccc;">
+  <textarea id="galleryDescription" placeholder="Image Description" style="margin-bottom: 10px; width: 100%; padding: 8px; border-radius: 4px; border: 1px solid #ccc; height: 60px;"></textarea>
+  <input type="file" id="galleryInput" accept="image/*">
+  <button id="galleryUploadBtn" class="btn-primary">
+    Upload Image
+  </button>
+
+  <p style="font-size:13px;opacity:0.7">
+    Uploaded images will appear on the Gallery page.
+  </p>
+</section>
+
+<!-- ===== MANAGE GALLERY IMAGES ===== -->
+<section class="card">
+  <h3>Manage Gallery Images</h3>
+  <div id="galleryManage" style="display: flex; flex-wrap: wrap; gap: 10px;"></div>
+</section>
+
+<!-- MANAGE -->
+<section>
+  <h2>Manage Events</h2>
+  <ul id="events"></ul>
+</section>
+
+<section>
+  <h2>Manage Posts</h2>
+  <ul id="posts"></ul>
+</section>
+
+<script src="coordinator.js"></script>
+<script>
+  const btn = document.getElementById("themeToggle");
+
+  const savedTheme = localStorage.getItem("theme") || "light";
+  document.documentElement.setAttribute("data-theme", savedTheme);
+
+  btn.addEventListener("click", () => {
+    const current = document.documentElement.getAttribute("data-theme");
+    const next = current === "dark" ? "light" : "dark";
+
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem("theme", next);
+  });
+  
+</script>
+</body>
+</html>

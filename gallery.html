@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<section class="container">
+
+  <!-- ===== HEADER / NAVBAR ===== -->
+ <header>
+
+  <!-- LOGO -->
+  <svg
+    width="44"
+    height="44"
+    viewBox="0 0 100 100"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <rect x="8" y="14" width="84" height="70" rx="16" fill="url(#bg)" />
+    <rect x="8" y="14" width="84" height="16" rx="16" fill="#2f3a4f" />
+    <rect x="26" y="6" width="10" height="18" rx="5" fill="#36d1dc"/>
+    <rect x="64" y="6" width="10" height="18" rx="5" fill="#36d1dc"/>
+    <path
+      d="M50 36
+         C42 36 38 42 38 48
+         V60
+         L34 64
+         V68
+         H66
+         V64
+         L62 60
+         V48
+         C62 42 58 36 50 36Z"
+      fill="#ffffff"
+    />
+    <circle cx="50" cy="72" r="4" fill="#ffffff"/>
+    <circle cx="70" cy="28" r="5" fill="#ff4d6d"/>
+    <defs>
+      <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#5b86e5"/>
+        <stop offset="100%" stop-color="#36d1dc"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div class="logo">
+    <span class="logo-text">EventNotifier</span>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="notifications.html">Notifications</a></li>
+
+      <li class="menu-dropdown">
+        <button class="menu-btn" id="menuBtn">Menu ▾</button>
+        <ul class="dropdown-menu" id="dropdownMenu">
+          <li><a href="profile.html">Profile</a></li>
+          <li><a href="settings.html">Settings</a></li>
+          <li><a href="coordinator.html">Coordinator</a></li>
+          <li class="divider"></li>
+          <li><a href="blogs.html">Blogs</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="about.html">About Us</a></li>
+        </ul>
+      </li>
+
+      <!-- THEME TOGGLE -->
+      <li class="theme-li">
+        <button id="themeToggle" class="theme-toggle">🌙</button>
+      </li>
+    </ul>
+  </nav>
+
+</header>
+ <div id="gallery"
+     style="
+       display:grid;
+       grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+       gap:20px;
+     ">
+</div>
+
+<!-- Upload Section for Coordinators -->
+<div id="uploadSection" style="margin-top: 20px; padding: 20px; border: 1px solid #ccc; border-radius: 12px; background: #f9f9f9;">
+  <h3>Upload Image to Gallery</h3>
+  <input type="text" id="imageTitle" placeholder="Image Title" style="margin-bottom: 10px; width: 100%; padding: 8px; border-radius: 4px; border: 1px solid #ccc;">
+  <textarea id="imageDescription" placeholder="Image Description" style="margin-bottom: 10px; width: 100%; padding: 8px; border-radius: 4px; border: 1px solid #ccc; height: 60px;"></textarea>
+  <input type="file" id="imageInput" accept="image/*" style="margin-bottom: 10px;">
+  <button id="uploadBtn" style="padding: 10px 20px; background: #4f46e5; color: white; border: none; border-radius: 8px; cursor: pointer;">Upload</button>
+</div>
+
+<!-- Manage Gallery Images (Coordinator Only) -->
+<div id="manageSection" style="margin-top: 20px; padding: 20px; border: 1px solid #ccc; border-radius: 12px; background: #f9f9f9;">
+  <h3>Manage Gallery Images</h3>
+  <div id="galleryManage" style="display: flex; flex-wrap: wrap; gap: 10px;"></div>
+</div>
+
+ <BR>
+  <BR>
+  <BR>
+  <BR>
+  <BR>
+  <BR>
+  <BR>
+  <BR>
+  <BR>
+  <BR>
+  <BR>
+  <BR>
+  <BR>
+  <BR>
+ 
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="footer-bottom">
+      © 2025 eventnotifyer.in. All rights reserved.
+    </div>
+  </footer>
+
+</section>
+
+<!-- SCRIPTS -->
+<script src="index.js"></script>
+<script src="gallery.js"></script>
+<script>
+  const btn = document.getElementById("themeToggle");
+
+  const savedTheme = localStorage.getItem("theme") || "light";
+  document.documentElement.setAttribute("data-theme", savedTheme);
+
+  btn.addEventListener("click", () => {
+    const current = document.documentElement.getAttribute("data-theme");
+    const next = current === "dark" ? "light" : "dark";
+
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem("theme", next);
+  });
+  
+</script>
+
+</body>
+</html>

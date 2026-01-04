@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="contact.js" defer></script>
+</head>
+<body>
+
+     <header>
+        
+           <svg
+  width="44"
+  height="44"
+  viewBox="0 0 100 100"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <!-- Card -->
+  <rect x="8" y="14" width="84" height="70" rx="16" fill="url(#bg)" />
+
+  <!-- Top bar -->
+  <rect x="8" y="14" width="84" height="16" rx="16" fill="#2f3a4f" />
+
+  <!-- Rings -->
+  <rect x="26" y="6" width="10" height="18" rx="5" fill="#36d1dc"/>
+  <rect x="64" y="6" width="10" height="18" rx="5" fill="#36d1dc"/>
+
+  <!-- Bell -->
+  <path
+    d="M50 36
+       C42 36 38 42 38 48
+       V60
+       L34 64
+       V68
+       H66
+       V64
+       L62 60
+       V48
+       C62 42 58 36 50 36Z"
+    fill="#ffffff"
+  />
+
+  <!-- Bell dot -->
+  <circle cx="50" cy="72" r="4" fill="#ffffff"/>
+
+  <!-- Notification dot -->
+  <circle cx="70" cy="28" r="5" fill="#ff4d6d"/>
+
+  <!-- Gradient -->
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5b86e5"/>
+      <stop offset="100%" stop-color="#36d1dc"/>
+    </linearGradient>
+  </defs>
+</svg><div class="logo">
+  <div class="logo-icon">
+    <!-- PASTE SVG HERE -->
+  </div>
+  <span class="logo-text">EventNotifier</span>
+</div>
+           
+        </div>
+      <nav>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="notifications.html">Notifications</a></li>
+
+    <li class="menu-dropdown">
+  <button class="menu-btn" id="menuBtn">
+    Menu ▾
+  </button>
+
+  <ul class="dropdown-menu" id="dropdownMenu">
+    <li><a href="profile.html">Profile</a></li>
+    <li><a href="settings.html">Settings</a></li>
+    <li><a href="coordinator.html">Coordinator</a></li>
+    <li class="divider"></li>
+    <li><a href="blogs.html">Blogs</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="about.html">About Us</a></li>
+  </ul>
+</li>
+
+    <!-- 🌙 THEME TOGGLE (THIN) -->
+    <li class="theme-li">
+      <button id="themeToggle" class="theme-toggle">🌙</button>
+    </li>
+  </ul>
+</nav>
+        
+    </header>
+    </header>
+    <main>
+        <section>
+            <h2>Contact Us</h2>
+            <form id="contactForm">
+                <label for="name">Name:</label>
+                <input type="text" id="name" required>
+                <label for="email">Email:</label>
+                <input type="email" id="email" required>
+                <label for="message">Message:</label>
+                <textarea id="message" required></textarea>
+                <button type="submit">Send</button>
+            </form>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2025 eventnotifyer.in. All rights reserved.</p>
+    </footer>
+    <script src="contact.js"></script>
+    </section>
+    <script>
+  const btn = document.getElementById("themeToggle");
+
+  const savedTheme = localStorage.getItem("theme") || "light";
+  document.documentElement.setAttribute("data-theme", savedTheme);
+
+  btn.addEventListener("click", () => {
+    const current = document.documentElement.getAttribute("data-theme");
+    const next = current === "dark" ? "light" : "dark";
+
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem("theme", next);
+  });
+  
+</script>
+</body>
+</html>

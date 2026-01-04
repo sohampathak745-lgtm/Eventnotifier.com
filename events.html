@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="events.js"></script>
+</head>
+<body>
+     <header>
+        
+           <svg
+  width="44"
+  height="44"
+  viewBox="0 0 100 100"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <!-- Card -->
+  <rect x="8" y="14" width="84" height="70" rx="16" fill="url(#bg)" />
+
+  <!-- Top bar -->
+  <rect x="8" y="14" width="84" height="16" rx="16" fill="#2f3a4f" />
+
+  <!-- Rings -->
+  <rect x="26" y="6" width="10" height="18" rx="5" fill="#36d1dc"/>
+  <rect x="64" y="6" width="10" height="18" rx="5" fill="#36d1dc"/>
+
+  <!-- Bell -->
+  <path
+    d="M50 36
+       C42 36 38 42 38 48
+       V60
+       L34 64
+       V68
+       H66
+       V64
+       L62 60
+       V48
+       C62 42 58 36 50 36Z"
+    fill="#ffffff"
+  />
+
+  <!-- Bell dot -->
+  <circle cx="50" cy="72" r="4" fill="#ffffff"/>
+
+  <!-- Notification dot -->
+  <circle cx="70" cy="28" r="5" fill="#ff4d6d"/>
+
+  <!-- Gradient -->
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5b86e5"/>
+      <stop offset="100%" stop-color="#36d1dc"/>
+    </linearGradient>
+  </defs>
+</svg><div class="logo">
+  <div class="logo-icon">
+    <!-- PASTE SVG HERE -->
+  </div>
+  <span class="logo-text">EventNotifier</span>
+</div>
+           
+        </div>
+      <nav>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="notifications.html">Notifications</a></li>
+
+    <li class="menu-dropdown">
+  <button class="menu-btn" id="menuBtn">
+    Menu ▾
+  </button>
+
+  <ul class="dropdown-menu" id="dropdownMenu">
+    <li><a href="profile.html">Profile</a></li>
+    <li><a href="settings.html">Settings</a></li>
+    <li><a href="coordinator.html">Coordinator</a></li>
+    <li class="divider"></li>
+    <li><a href="blogs.html">Blogs</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="about.html">About Us</a></li>
+  </ul>
+</li>
+
+    <!-- 🌙 THEME TOGGLE (THIN) -->
+    <li class="theme-li">
+      <button id="themeToggle" class="theme-toggle">🌙</button>
+    </li>
+  </ul>
+</nav>
+        
+    </header>
+    <!-- SEARCH + FILTER HEADER -->
+<div class="search-header">
+<br>
+<br>
+<br><br>
+  <!-- SEARCH BAR -->
+  <input
+    type="text"
+    id="searchInput"
+    placeholder="Search events, colleges, cities..."
+    class="search-input"
+  />
+ <br>
+  <!-- FILTER MENU BUTTON -->
+  <div class="filter-btn" onclick="toggleFilters()">☰</div>
+</div>
+
+<!-- FILTER DRAWER -->
+<div id="filterDrawer" class="filter-drawer">
+  <h3>Filter Events</h3>
+  <br><br>
+  <br>
+  <br>
+  <br>
+
+  <select id="cityFilter">
+    <option value="">All Cities</option>
+    <option value="Mumbai">Mumbai</option>
+    <option value="Delhi">Delhi</option>
+    <option value="Pune">Pune</option>
+  </select>
+
+  <select id="collegeFilter">
+    <option value="">All Colleges</option>
+    <option value="IIT">IIT</option>
+    <option value="NIT">NIT</option>
+    <option value="Private">Private</option>
+  </select>
+
+  <select id="typeFilter">
+    <option value="">All Event Types</option>
+    <option value="Tech">Tech</option>
+    <option value="Cultural">Cultural</option>
+    <option value="Sports">Sports</option>
+  </select>
+
+  <input type="date" id="dateFilter" />
+</div>
+
+<!-- EVENTS -->
+<div id="eventsContainer" class="events-grid"></div>
+    <main>
+        <section id="add-event" style="display: none;">
+            <h2>Add New Event</h2>
+            <p>Only coordinators can add events. <a href="coordinator.html">Go to Coordinator Panel</a></p>
+        </section>
+        <section id="event-list">
+            <h2>Upcoming Events</h2>
+            <ul id="events"></ul>
+        </section>
+    </main>
+   
+    <script src="index.js"></script>
+    <script src="events.js"></script>
+    </section>
+    <script>
+  const btn = document.getElementById("themeToggle");
+
+  const savedTheme = localStorage.getItem("theme") || "light";
+  document.documentElement.setAttribute("data-theme", savedTheme);
+
+  btn.addEventListener("click", () => {
+    const current = document.documentElement.getAttribute("data-theme");
+    const next = current === "dark" ? "light" : "dark";
+
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem("theme", next);
+  });
+  
+</script>
+<script>
+function toggleFilters() {
+  document.getElementById("filterDrawer")?.classList.toggle("open");
+}
+
+/* NO STATIC EVENTS */
+let events = JSON.parse(localStorage.getItem("events")) || [];
+
+const container = document.getElementById("eventsContainer");
+
+/* 🔥 HIDE EVENTS INITIALLY */
+if (container) {
+  container.style.display = "none";
+}
+
+function renderEvents(list) {
+  if (!container) return;
+
+  // SHOW container ONLY when search/filter is used
+  container.style.display = "block";
+
+  container.innerHTML = list.length
+    ? list.map(e => `
+      <div class="event-card">
+        <h3>${e.name}</h3>
+        <p>${e.city || ""} | ${e.college || ""}</p>
+        <p>${e.type || e.category || ""} | ${e.date || ""}</p>
+      </div>
+    `).join("")
+    : "<p>No events found.</p>";
+}
+
+function filterEvents() {
+  const s = document.getElementById("searchInput")?.value.toLowerCase() || "";
+  const c = document.getElementById("cityFilter")?.value || "";
+  const col = document.getElementById("collegeFilter")?.value || "";
+  const t = document.getElementById("typeFilter")?.value || "";
+  const d = document.getElementById("dateFilter")?.value || "";
+
+  // 🔴 If nothing is typed and no filter is selected → hide container
+  if (!s && !c && !col && !t && !d) {
+    container.style.display = "none";
+    return;
+  }
+
+  const filtered = events.filter(e =>
+    ( 
+      e.name.toLowerCase().includes(s) ||
+      (e.city || "").toLowerCase().includes(s) ||
+      (e.college || "").toLowerCase().includes(s)
+    ) &&
+    (!c || e.city === c) &&
+    (!col || e.college === col) &&
+    (!t || (e.type || e.category) === t) &&
+    (!d || e.date === d)
+  );
+
+  renderEvents(filtered);
+}
+
+/* LISTENERS */
+document.querySelectorAll(
+  "#searchInput, #cityFilter, #collegeFilter, #typeFilter, #dateFilter"
+).forEach(el => {
+  if (!el) return;
+  el.addEventListener("input", filterEvents);
+});
+</script>
+</body>
+</html>
